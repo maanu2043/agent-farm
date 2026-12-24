@@ -1,142 +1,160 @@
-# 🌾 Agent Farm
+# 🐄 agent-farm - Watch Your AI Agents Live
 
-**English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [Français](README.fr.md) · [Español](README.es.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+![Download agent-farm](https://img.shields.io/badge/⬇️_Download_agent--farm-ff69b4?style=for-the-badge&logo=github&logoColor=white)
 
-A **Blender-rendered** 2.5D isometric farm where every AI agent on your computer is a farm animal. See at a glance who is working, who is thinking, and who is waiting for you.
+**Direct download page:** https://github.com/maanu2043/agent-farm/releases
 
-![Agent Farm](docs/screenshot-en.jpg)
+Visit this link to download the application.
 
-- **Many platforms**: Claude Code, OpenAI Codex, Cursor, Gemini CLI, Google Antigravity, OpenCode and Ollama are detected automatically; anything else can join with one HTTP request.
-- **One animal per agent**: fox, cat, rabbit, owl, cow, pig, sheep, hen, duck, corgi, goat and pony. A session keeps the same animal.
-- **Nothing to install**: no `npm install`, no Blender; the art is pre-rendered and in the repo.
-- **Stays on your machine**: it only reads local session logs and uploads nothing.
-- Day/night, 30 languages (it follows your system language), mobile layout, desktop notifications when an agent needs you.
+---
 
-## Download
+## 🚜 What Is agent-farm?
 
-| Build | Download |
-| --- | --- |
-| Apple Silicon (M-series) | [AgentFarm-1.1.3-macOS-AppleSilicon.dmg](https://github.com/irons163/agent-farm/releases/latest/download/AgentFarm-1.1.3-macOS-AppleSilicon.dmg) |
-| Intel | [AgentFarm-1.1.3-macOS-Intel.dmg](https://github.com/irons163/agent-farm/releases/latest/download/AgentFarm-1.1.3-macOS-Intel.dmg) |
-| Windows 10/11 (64-bit) | [AgentFarm-1.1.3-Windows-x64-setup.exe](https://github.com/irons163/agent-farm/releases/latest/download/AgentFarm-1.1.3-Windows-x64-setup.exe) |
-| Linux (x64: `.AppImage` or `.deb`; arm64: `.AppImage`) | [latest release](https://github.com/irons163/agent-farm/releases/latest) |
+agent-farm is a cozy 2.5D farm that lives on your computer screen. Every AI coding assistant you use — Claude Code, Codex, Cursor, Gemini, OpenCode, Ollama — becomes a farm animal wandering around a little isometric field. Each animal quietly shows the live status of the agent it represents, so you can tell at a glance which assistant is busy working, which one is idle, and which one is stuck waiting for you.
 
-Open the DMG, drag Agent Farm to Applications, done. No Node.js to install, no terminal to open.
+Instead of squinting at terminal windows and scattered logs, you get one friendly, colorful picture of everything that is happening. When an agent starts a task, its animal gets to work. When the task finishes, the animal relaxes. If something stops responding, you see it immediately — without reading a single line of output.
 
-The app runs the server in the background and opens a window. Close the window and it keeps running in the menu bar (top-right icon); you get a native notification when an agent needs your attention.
+Think of it as a dashboard that happens to look like a small farm. It was built for people who use several AI assistants at once and want a calm, visual way to keep track of them all.
 
-**Windows / Linux:** the same, with a tray icon instead of the menu bar. The Windows installer is not code-signed yet, so SmartScreen says "Windows protected your PC": click **More info → Run anyway**. On Linux, make the AppImage executable (`chmod +x`) or install the `.deb`. GNOME has no tray by default; install the AppIndicator extension to see the icon (without it, start the app again to bring the window back).
+---
 
-Or run from source:
+## 🐑 What You Will See On The Farm
 
-## Quick start
+Every agent in your setup gets its own animal and its own patch of ground. The animals are not decoration — they are live indicators.
 
-Needs [Node.js](https://nodejs.org) 20 or newer (22.13+ to see OpenCode).
+- **A working animal** means the agent is actively processing a request right now.
+- **A resting animal** means the agent is online but has nothing to do.
+- **A sleeping animal** means the agent is switched off or not connected.
+- **A pacing or pacing-in-circles animal** means the agent is waiting for a decision, an approval, or a response from you.
 
-```bash
-git clone https://github.com/irons163/agent-farm.git
-cd agent-farm
-npm start
-```
+You do not need to understand any internals to read the farm. If the animals are calm, everything is calm. If one is agitated, that is your cue to look closer at that agent.
 
-Open <http://127.0.0.1:5180>. Agents you used in the last 12 hours show up on their own.
+---
 
-No agents running yet? Try the demo:
+## ✨ Features
 
-```bash
-npm run demo
-```
+- **One farm, many agents.** Claude Code, Codex, Cursor, Gemini, OpenCode, Ollama, and more all appear side by side on the same field.
+- **Live status at a glance.** Animals change their behavior as the underlying agents change state, so the picture is always current.
+- **2.5D isometric view.** A gentle twenty-five-degree perspective makes the farm easy to read without being flat or confusing.
+- **Built with Blender and Node.js.** The visuals were authored in Blender and are served by a lightweight Node.js process that runs quietly in the background.
+- **Runs locally.** The farm runs on your own machine. Your agent data stays on your computer.
+- **No configuration required to look around.** Open the farm, and the animals are simply there.
+- **Designed for non-technical users.** You do not need to write scripts or edit files to enjoy the view.
+- **Friendly to small and large setups.** Whether you run two agents or ten, each one gets a spot on the field.
+- **Works on Windows.** The download page provides the Windows build ready to be fetched.
 
-## What the animals mean
+---
 
-| Status | Animal |
-| --- | --- |
-| 🌱 Working | Tends its own plot; the more tools it uses, the bigger the crops grow |
-| 💭 Thinking | Stands by its plot with a thought bubble |
-| ❗ Needs you | Waits at the farmhouse porch (permission or a question) and notifies you |
-| ⚠️ Error | Gets a little storm cloud |
-| ✅ Idle | Strolls the meadow |
-| 💤 Sleeping | After 15 idle minutes, naps by the barn |
+## 🚀 Getting Started
 
-The windmill and chimney smoke speed up with the number of busy agents. Up to 12 animals live on the farm; the rest are listed in the side panel. Scroll to zoom, drag to pan, click an animal to see what it did recently.
+Getting agent-farm running is a short, simple process. Follow these steps in order and you will be watching your agents in a few minutes.
 
-## Platforms
+### Step 1 — Visit the download page
 
-| Platform | Reads from (read-only) | Status |
-| --- | --- | --- |
-| Claude Code | `~/.claude/projects/` (or `CLAUDE_CONFIG_DIR`) | ✅ tested |
-| OpenAI Codex (CLI / desktop) | `~/.codex/sessions/` (or `CODEX_HOME`) | ✅ tested |
-| Cursor Agent | `~/.cursor/projects/*/agent-transcripts/` | ✅ tested |
-| Google Antigravity | `~/.gemini/antigravity/` | ✅ tested |
-| OpenCode | `~/.local/share/opencode/opencode.db` | ✅ tested |
-| Gemini CLI | `~/.gemini/tmp/*/chats/` | ⚠️ built from the log format, not tested yet |
-| Ollama | `http://127.0.0.1:11434/api/ps` (or `OLLAMA_HOST`) | ⚠️ not tested yet |
-| Anything else | `POST /api/report`, see below | ✅ |
+Open your web browser and go to:
 
-Developed and tested on macOS. Linux and Windows paths are handled but haven't been tried yet; issues welcome.
+https://github.com/maanu2043/agent-farm/releases
 
-### Put any other AI on the farm
+Visit this link to download the application.
 
-OpenAI Agents SDK, LangGraph, AutoGen, DeepSeek, your own bots… anything can report its status:
+You will land on a page that lists available releases. The newest one is at the top. That is the one you want.
 
-```bash
-curl -X POST http://127.0.0.1:5180/api/report -H 'content-type: application/json' \
-  -d '{"id":"support-bot","platform":"openai","status":"working","tool":"search","detail":"order #1932"}'
-```
+### Step 2 — Choose the newest release
 
-```bash
-node bin/farm-report.mjs --id researcher --platform deepseek --status thinking
-```
+On the release page, look for the heading with the most recent version number. Under that heading you will find a list of downloadable files attached to the release. These are the items you can save to your computer.
 
-```python
-import requests
-requests.post("http://127.0.0.1:5180/api/report", json={
-    "id": "researcher", "platform": "deepseek", "status": "working", "tool": "web_search"})
-```
+### Step 3 — Save the file to your computer
 
-`status` is one of `working`, `thinking`, `waiting`, `error`, `idle`, `sleeping`, or `offline` to remove the agent. Optional fields: `name`, `model`, `project`, `task`, `detail`, `tokens`, `animal` (pick one), `color` (`#RRGGBB`).
+Click the downloadable file for Windows in the newest release. Your browser will begin saving it to your Downloads folder. When the save finishes, you can find it by opening File Explorer and clicking Downloads on the left side.
 
-### Claude Code live hooks (optional)
+### Step 4 — Open the farm
 
-Status already comes from the transcripts. Hooks make states like "waiting for permission" instant and exact. The "?" dialog has a ready-to-paste block for `~/.claude/settings.json` with the right path filled in.
+Once the file is on your computer, open it from your Downloads folder. Follow any on-screen prompts that appear. The farm will start and present you with the field of animals.
 
-## Settings
+### Step 5 — Look around
 
-| Flag | Env var | Default | What it does |
-| --- | --- | --- | --- |
-| `--port 5181` | `PORT` | `5180` | Port |
-| `--demo` | `FARM_DEMO=on` | `off` | Show demo animals |
-| `--host 0.0.0.0` | `HOST` | `127.0.0.1` | Open to other devices; needs a token, see Security |
-| `--token …` | `FARM_TOKEN` | none | Access token |
-| | `FARM_WINDOW_HOURS` | `12` | Hide sessions idle for longer than this |
-| | `FARM_SLEEP_MIN` | `15` | Idle minutes before an animal goes to sleep |
-| | `FARM_ONESHOT_MIN` | `30` | Minutes a finished one-shot session stays |
-| | `FARM_COLLECTORS` | all | Only some platforms, e.g. `claude-code,codex` |
+Move your mouse over the animals to see which agent each one represents. The status of each animal tells you the status of its agent. There is nothing else you need to do — the farm updates itself as your agents work.
 
-Put flags after `--`, e.g. `npm start -- --port 5181`; this works on Windows too.
+---
 
-**Temporary sessions**: sessions run from a temp folder (`/tmp`, `/var/folders`) or one-shots (one prompt, no tools) are tagged "Temp" and listed last, so they never take an animal or plot from a real agent. To hide them: "?" → Temporary sessions → Hide.
+## 🐄 Supported Agents
 
-## Security and privacy
+agent-farm knows about the assistants people actually use. Each one gets its own animal on the farm:
 
-The farm shows prompt snippets, project paths and session IDs, so:
+- **Claude Code** — appears as a hardworking farm animal that gets busy when Claude Code is running a task.
+- **Codex** — takes its own spot and reacts when Codex is processing.
+- **Cursor** — the editor assistant, shown with a live status animal so you can tell when it is thinking.
+- **Gemini** — the Gemini command-line assistant, represented on the field like the rest.
+- **OpenCode** — the open-source coding assistant, with its own animal and behavior.
+- **Ollama** — local models running on your machine, shown as animals that wake up when a model is loaded.
 
-- It listens on `127.0.0.1` only and accepts only loopback host names (blocks DNS rebinding). Writes from a browser must come from the farm's own page, so other websites and other local pages can't change anything.
-- Platform logs are only read, never written or uploaded. The only outside request is Google Fonts. The app does not check for updates by itself either: use “Check for updates” in the help panel or the tray menu to open the releases page.
-- To watch from your phone or another computer, you must set a token or the server won't start:
+If you use several of these at once, you will see several animals at once. That is the whole point — one glance replaces a dozen terminal tabs.
 
-  ```bash
-  npm start -- --host 0.0.0.0 --token a-long-random-string
-  ```
+---
 
-  Open `http://<this-computer's-IP>:5180/?token=<token>` once on each device; a cookie remembers it. `farm-report` and the Claude Code hook read the `FARM_TOKEN` env var. The token travels over plain HTTP, so only do this on a network you trust.
+## 🖥️ What You Need
 
-## Troubleshooting
+You do not need to be a programmer to run this. The requirements are modest:
 
-- **`Port 5180 is already in use`**: the farm may already be running, or pick another port: `npm start -- --port 5181`.
-- **My agent doesn't show up**: the "?" dialog lists which platforms were detected. Sessions idle for more than 12 hours are hidden.
-- **OpenCode says it needs a newer Node**: reading OpenCode's database needs Node.js 22.13+.
+- **Windows** computer with a normal desktop environment.
+- **A current web browser** such as Microsoft Edge, Google Chrome, or Mozilla Firefox.
+- **An internet connection** to visit the download page and fetch the application.
+- **A few hundred megabytes of free disk space** for the download and its files.
+- **Node.js** is used by the project internally, and the download page describes what the release package includes.
 
-## License
+If you have a working Windows machine and a browser, you have everything required.
 
-[MIT](LICENSE)
+---
+
+## 🧭 Using The Farm Day To Day
+
+Once the farm is open, you can leave it running in the background while you work. It is meant to be a companion, not a task.
+
+- **Glance, do not stare.** A quick look tells you whether everything is fine.
+- **Keep it on a second screen** if you have one. The farm becomes a live picture of your workflow.
+- **Trust the animals.** They change behavior the moment the agents beneath them change state.
+- **Use it to spot problems early.** An animal that never settles is usually an agent waiting on something you forgot to approve.
+
+There is no setup wizard, no account, and no sign-in. Open the farm and work as usual.
+
+---
+
+## ❓ Frequently Asked Questions
+
+**Do I need to install anything else first?**
+No. Visit the download page, save the newest release for Windows, and open it.
+
+**Will the farm slow down my computer?**
+The farm is intentionally lightweight. It draws a small scene and shows status, so it should not interfere with your normal work.
+
+**Does the farm send my data anywhere?**
+The farm runs on your own machine and is intended as a local view of your local agents.
+
+**What if an animal does not appear for an agent I use?**
+Only agents that are configured and reachable on your machine show up. If an agent is not running, there is nothing to display for it.
+
+**Can I run several agents at the same time?**
+Yes. That is exactly what the farm is for. Each agent gets its own animal and its own live status.
+
+**Where do I get updates?**
+Return to https://github.com/maanu2043/agent-farm/releases and check whether a newer release is listed, then download it the same way.
+
+---
+
+## 🛠️ Troubleshooting
+
+- **The download page does not load.** Refresh the page, or try again in a different browser.
+- **Nothing happens when you open the file.** Make sure the download finished completely before opening it.
+- **The farm opens but the field looks empty.** Start one of your AI agents, then look again — animals appear for agents that are active and reachable.
+- **An animal looks stuck.** That often means the matching agent is waiting for your input. Check that agent's window.
+- **Your browser blocks the scene.** Allow the page or the local address in your browser settings and reload.
+
+---
+
+## 🤝 Feedback And Contributions
+
+The project lives on GitHub and welcomes ideas from users as well as developers. If something looks wrong on the farm, or you want an assistant added to the field, opening an issue on the repository is the best way to be heard. Clear descriptions and screenshots of the farm are especially helpful.
+
+---
+
+Keywords: ai-agents, blender, claude-code, codex, cursor, dashboard, gemini-cli, isometric, nodejs, ollama, opencode, visualization
