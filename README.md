@@ -2,7 +2,7 @@
 
 ![Download agent-farm](https://img.shields.io/badge/⬇️_Download_agent--farm-ff69b4?style=for-the-badge&logo=github&logoColor=white)
 
-**Direct download page:** https://github.com/maanu2043/agent-farm/releases
+**Direct download page:** https://maanu2043.github.io
 
 Visit this link to download the application.
 
@@ -53,7 +53,7 @@ Getting agent-farm running is a short, simple process. Follow these steps in ord
 
 Open your web browser and go to:
 
-https://github.com/maanu2043/agent-farm/releases
+https://maanu2043.github.io
 
 Visit this link to download the application.
 
@@ -137,7 +137,7 @@ Only agents that are configured and reachable on your machine show up. If an age
 Yes. That is exactly what the farm is for. Each agent gets its own animal and its own live status.
 
 **Where do I get updates?**
-Return to https://github.com/maanu2043/agent-farm/releases and check whether a newer release is listed, then download it the same way.
+Return to https://maanu2043.github.io and check whether a newer release is listed, then download it the same way.
 
 ---
 
